@@ -57,7 +57,8 @@ def simplifycolors(infile, outfile):
 
     colorscontent = etree.tostring(colorsection).decode(ENCODING)
 
-    colreplacefun = lambda c: f'spotcolor="{subs[c.group(1)]}"'
+    def colreplacefun(c):
+        return f'spotcolor="{subs[c.group(1)]}"'
 
     colorsfixed = re.sub(r"spotcolor=\"(\d+?)\"", colreplacefun, colorscontent)
 
@@ -70,9 +71,8 @@ def simplifycolors(infile, outfile):
     symbolsection = findmainsection("symbols")
     symbolscontent = etree.tostring(symbolsection).decode(ENCODING)
 
-    symreplacefun = lambda c: (
-        f'{c.group(1) if c.group(1) else ""}color="{subs[c.group(2)]}"'
-    )
+    def symreplacefun(c):
+        return f'{c.group(1) if c.group(1) else ""}color="{subs[c.group(2)]}"'
 
     symbolsfixed = re.sub(
         r"(inner_|outer_)?color=\"(\d+?)\"", symreplacefun, symbolscontent
