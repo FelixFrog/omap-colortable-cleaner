@@ -32,5 +32,5 @@ jobs:
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
-          name: omapoptmize-gui-windows
-          path: dist/omapoptmize-gui.exe
+          name: omapoptimize-gui-windows
+          path: dist/omapoptimize-gui.exe
