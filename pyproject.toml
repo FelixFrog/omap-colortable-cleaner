@@ -1,0 +1,20 @@
+[project]
+name = "omapoptimize"
+version = "0.1.0"
+description = "Remove duplicate colors in .oamp files"
+readme = "README.md"
+authors = [
+    { name = "Francesco Ognibene", email = "ogibenefra@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "lxml>=6.1.2",
+]
+
+[project.scripts]
+omapoptimize-gui = "omapoptimize.gui:main"
+omapoptimize-cli = "omapoptimize.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"

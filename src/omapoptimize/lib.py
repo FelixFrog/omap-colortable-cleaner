@@ -1,22 +1,10 @@
-#!/usr/bin/env -S uv run --script
-#
-# /// script
-# requires-python = ">=3.14"
-# dependencies = [
-#     "lxml>=6.0.4",
-# ]
-# ///
-import argparse
 import re
-from io import BytesIO
-
 from lxml import etree
 
 OMAPNS = "http://openorienteering.org/apps/mapper/xml/v2"
 NS = "{%s}" % OMAPNS
 NSMAP = {None: OMAPNS}
 ENCODING = "UTF-8"
-
 
 def simplifycolors(infile, outfile):
     document = etree.parse(infile)
@@ -34,6 +22,7 @@ def simplifycolors(infile, outfile):
     i = -1
 
     amount = 0
+    total = 0
     name = ""
     for color in colorsection.findall(NS + "color"):
         contents = etree.tostring(color).decode(ENCODING)
@@ -52,6 +41,7 @@ def simplifycolors(infile, outfile):
             subs[priority] = str(i)
             colorsection.remove(color)
             amount += 1
+            total += 1
 
     colorsection.set("count", str(len(set(subs.values())) - 1))
 
@@ -86,32 +76,4 @@ def simplifycolors(infile, outfile):
 
     document.write(outfile, xml_declaration=True, pretty_print=False, encoding=ENCODING)
 
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Remove unused colors from OMAP files."
-    )
-
-    parser.add_argument("input_file", help="Path to the input OMAP file.")
-
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument(
-        "output_file",
-        nargs="?",
-        help="Path to the output OMAP file (optional if --inplace is used).",
-    )
-    group.add_argument(
-        "--inplace", action="store_true", help="Modify the input file in place."
-    )
-
-    args = parser.parse_args()
-
-    if args.inplace:
-        args.output_file = args.input_file
-        infile = BytesIO(open(args.input_file, "rb").read())
-        outfile = open(args.input_file, "wb")
-    else:
-        infile = open(args.input_file, "rb")
-        outfile = open(args.output_file, "wb")
-
-    simplifycolors(infile, outfile)
+    return total
